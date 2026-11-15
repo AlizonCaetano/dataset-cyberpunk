@@ -5,29 +5,21 @@ Autor: Alison Natan Caetano.
 
 Base de interações entre personagens dos 10 episódios da temporada 1, modelada como redes e analisada com Python e NetworkX.
 
-## Estrutura
-
-| Caminho | Conteúdo |
-|---|---|
-| `base_interacoes.txt` | Base de dados: esquema, critérios, dicionário de personagens e registros por episódio. |
-| `trabalho_redes_edgerunners.ipynb` | Notebook de entrega, com as 10 seções pedidas. |
-| `analises/comum.py` | Código comum: leitura e validação da base, redes, grupos e estilo dos gráficos. |
-| `analises/NN_nome.py` | Um script por análise (00 é a estatística da base, 01 a 13 são as análises). |
-| `analises/rodar_todas.py` | Roda todos os scripts em ordem. |
-| `graficos/` | Figuras PNG geradas pelos scripts. |
-| `resultados/` | Resultado em texto de cada análise. |
-
-O notebook tem o mesmo código dos scripts, na mesma ordem.
-
 ## Como executar
 
 Instale as dependências:
 
 ```
-pip install networkx pandas matplotlib scipy ipykernel
+python3 -m pip install networkx pandas matplotlib scipy nbconvert ipykernel
 ```
 
-Rode a partir da raiz do projeto. Todas as análises:
+Na raiz do projeto, execute o notebook. Ele lê o `base_interacoes.txt` e gera `analises/`, `graficos/` e `resultados/`:
+
+```
+python3 -m nbconvert --to notebook --execute --inplace trabalho_redes_edgerunners.ipynb
+```
+
+Também dá para rodar só os scripts, sem o notebook. Todas as análises:
 
 ```
 python3 analises/rodar_todas.py
@@ -51,8 +43,7 @@ personagem1 personagem2 sinal ambiente episodio minuto
 
 - Rede não direcionada: a ordem dos dois personagens não importa.
 - Sinal, pelo resultado da interação para a equipe do David: `+` ganha, `-` perde ou sai prejudicada, `0` sem ganho nem perda clara.
-
-Estado atual: 205 registros (122 `+`, 68 `-`, 15 `0`), 37 personagens, 84 pares, episódios 1 a 10.
+  Estado atual: 205 registros (122 `+`, 68 `-`, 15 `0`), 37 personagens, 84 pares, episódios 1 a 10.
 
 ## Redes
 
